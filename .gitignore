@@ -10,6 +10,7 @@
 !/LICENSE
 !/NOTICE
 !/patches-bundle.json
+!/patches-bundle.png
 !/patches-list.json
 
 # Original apps, compiled output and local tooling never belong in source control.
