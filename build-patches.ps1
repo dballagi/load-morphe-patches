@@ -188,7 +188,8 @@ $patchList = Get-Content -LiteralPath $patchListFile -Raw | ConvertFrom-Json
 $releaseInfo = [ordered]@{
     version = $version
     download_url = "https://github.com/$repository/releases/download/v$version/patches-$version.mpp"
-    created_at = [DateTime]::UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'")
+    # Manager reads UTC using LocalDateTime.parse, which rejects an offset or Z suffix.
+    created_at = [DateTime]::UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss")
     description = "BBC News and Evie Launcher patches.`n`n" + (($patchList.patches |
         ForEach-Object { "- $($_.name): $($_.description)" }) -join "`n")
 }

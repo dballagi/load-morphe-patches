@@ -18,8 +18,6 @@ test("Manager release metadata names the built bundle and describes its public p
         release.download_url,
         `https://github.com/${configuration.repository}/releases/download/v${release.version}/patches-${release.version}.mpp`,
     );
-    assert.match(release.created_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
-    assert.ok(Number.isFinite(Date.parse(release.created_at)));
     assert.deepEqual(listing.patches.map((patch) => patch.name).sort(), [
         "64-bit compatibility",
         "Dark live reporting",
@@ -55,6 +53,12 @@ test("Manager release metadata names the built bundle and describes its public p
     const dependencies = Object.fromEntries(listing.patches.map((patch) => [patch.name, patch.dependencies]));
     assert.deepEqual(dependencies["Minimal launcher"], ["Offline mode"]);
     assert.deepEqual(dependencies["Offline mode"], ["Local backup and restore", "Optional permissions"]);
+});
+
+test("Manager release timestamp is UTC without an offset for LocalDateTime.parse", () => {
+    const { created_at } = readJson("patches-bundle.json");
+    assert.match(created_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/);
+    assert.equal(new Date(`${created_at}Z`).toISOString(), `${created_at}.000Z`);
 });
 
 test("release checksums cover exactly the published bundle and metadata files", () => {
