@@ -62,6 +62,9 @@ Patches are grouped by app and purpose, matching their categories in Morphe.
 | Appearance | **Per-app icon size** | Adds a 50-125% artwork-size slider, preview and reset under App options. Labels, grid cells and touch targets are unchanged. |
 | Appearance | **Folder icon colour** | Adds colour, opacity and independent 50-125% size controls under Settings > Folders, with closed- and native open-folder previews over the system wallpaper. |
 
+Menu themes uses numeric Android palette references to support both older Morphe
+resource libraries and Patcher 2.9.1 without relying on renamed library types.
+
 ## Building locally
 
 Requires Windows, JDK 21+, and an Android SDK.
