@@ -1,7 +1,10 @@
-![Load patches — Keep the app. Change the experience. Less tracking, fewer ads, more control.](assets/readme-banner-dark.svg#gh-dark-mode-only)
-![Load patches — Keep the app. Change the experience. Less tracking, fewer ads, more control.](assets/readme-banner-light.svg#gh-light-mode-only)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme-banner-light.svg">
+  <img src="assets/readme-banner-light.svg" alt="Load patches — Keep the app. Change the experience. Less tracking, fewer ads, more control.">
+</picture>
 
-# Load patches
+<br>
 
 A focused collection of [Morphe](https://morphe.software/) patches for the BBC
 News Android app and Evie Launcher. Apply individual fixes to original app
