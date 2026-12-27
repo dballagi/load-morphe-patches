@@ -1,3 +1,6 @@
+![Load patches — Keep the app. Change the experience. Less tracking, fewer ads, more control.](assets/readme-banner-dark.svg#gh-dark-mode-only)
+![Load patches — Keep the app. Change the experience. Less tracking, fewer ads, more control.](assets/readme-banner-light.svg#gh-light-mode-only)
+
 # Load patches
 
 A focused collection of [Morphe](https://morphe.software/) patches for the BBC
